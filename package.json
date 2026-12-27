@@ -3,6 +3,7 @@
 	"version": "1.0.0",
 	"main": "index.js",
 	"scripts": {
+		"test": "node --test",
 		"check": "biome check && biome lint",
 		"format": "biome format --write && biome lint --write",
 		"filter": "node scripts/filter-products.js",

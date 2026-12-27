@@ -51,6 +51,9 @@ jobs:
       - name: Run update chain (Vinvalvet)
         run: npm run update
 
+      - name: Test generated index
+        run: npm test
+
       - name: Commit and push if changed
         run: |
           # Vinvalvet: konfigurera git-identitet för den automatiska commit:en.

@@ -206,14 +206,6 @@ const buildSearchTokens = ({ name, producer, country, region, subRegion, grapes,
 	return [...tokens].sort();
 };
 
-const getImageUrl = (product) => {
-	if (Array.isArray(product.images) && product.images.length > 0) {
-		return product.images[0]?.imageUrl ?? null;
-	}
-
-	return null;
-};
-
 const shouldIncludeProduct = (product) => {
 	const categoryLevel1 = normalizeText(product.categoryLevel1);
 	const categoryLevel2 = normalizeText(product.categoryLevel2);
@@ -300,7 +292,7 @@ const mapToWineIndexProduct = (product) => {
 		sourceUrl: product.productNumberShort
 			? `https://www.systembolaget.se/produkt/vin/${product.productNumberShort}`
 			: null,
-		imageUrl: getImageUrl(product),
+		imageUrl: null,
 		labelImageUrl: null,
 		ocrKeywords: [],
 		alcoholPercentage: product.alcoholPercentage ?? null,

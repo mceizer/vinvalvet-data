@@ -75,8 +75,8 @@ Följande fält ska ingå i `wine-index.json`.
 | qrUrls | array<string> | ✅ | Framtida QR-matchning |
 | source | string | ✅ | Datakälla, exempelvis systembolaget |
 | sourceUrl | string/null | ✅ | Länk till ursprungskälla |
-| imageUrl | string/null | ✅ | Flaskbild |
-| labelImageUrl | string/null | ✅ | Framtida etikettigenkänning |
+| imageUrl | null | ✅ | Alltid `null` för bakåtkompatibilitet |
+| labelImageUrl | null | ✅ | Alltid `null` för bakåtkompatibilitet |
 | ocrKeywords | array<string> | ✅ | Framtida OCR-matchning |
 | alcoholPercentage | number/null | ✅ | Alkoholhalt |
 | sugar | number/null | ✅ | Sockerhalt i gram per liter |
@@ -111,7 +111,7 @@ Följande fält kan användas av datageneratorn, men ska inte ingå i den distri
 | usage | ❌ | Används inte av appen i nuläget |
 | tasteSymbols | ❌ | Används inte av appen i nuläget |
 | tasteClocks | ❌ | Används inte av appen i nuläget |
-| images | ❌ | Ersätts av förenklat `imageUrl` |
+| images | ❌ | Bildlänkar distribueras inte |
 | imageModules | ❌ | Källspecifik bildstruktur |
 | supplierName | ❌ | Producent prioriteras framför leverantör |
 | isOrganic | ❌ | Används inte av appen i nuläget |
@@ -170,7 +170,7 @@ Följande information ska istället ligga i `wine-index-meta.json`:
   "qrUrls": [],
   "source": "systembolaget",
   "sourceUrl": "https://www.systembolaget.se/produkt/vin/1967",
-  "imageUrl": "https://product-cdn.systembolaget.se/productimages/45330569/45330569",
+  "imageUrl": null,
   "labelImageUrl": null,
   "ocrKeywords": [],
   "alcoholPercentage": 0,
